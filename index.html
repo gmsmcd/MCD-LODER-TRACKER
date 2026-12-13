@@ -23,7 +23,7 @@
     <script src="/_sdk/element_sdk.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <style>
-    * { font-family: 'Inter', sans-serif; }
+- { font-family: 'Inter', sans-serif; }
     h1, h2, h3, .font-bold { font-family: 'Poppins', sans-serif; }
     .tab-active { background: var(--c-primary); color: #fff; }
     .tab-inactive { background: var(--c-surface); color: var(--c-text); }
@@ -478,6 +478,7 @@
           <option value="Finish Fabric MCD">Finish Fabric MCD</option>
           <option value="Chemical MCD">Chemical MCD</option>
           <option value="Commercial Shipment">Commercial Shipment</option>
+          <option value="Left Over &amp; Wastage MCD">Left Over &amp; Wastage MCD</option>
          </select>
         </div>
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Work Type *</label>
@@ -512,7 +513,7 @@
         <h3 class="font-semibold flex items-center gap-2"><i data-lucide="database" style="width:18px;height:18px;color:var(--c-primary);"></i> All Records</h3>
         <div class="flex-1"></div>
         <input type="text" id="search-records" placeholder="Search vehicle, loader, challan..." style="max-width:260px;">
-        <select id="filter-dept" style="max-width:170px;"><option value="">All Departments</option><option value="Yarn MCD">Yarn MCD</option><option value="Yarn Dyeing MCD">Yarn Dyeing MCD</option><option value="Grey Fabric MCD">Grey Fabric MCD</option><option value="Finish Fabric MCD">Finish Fabric MCD</option><option value="Chemical MCD">Chemical MCD</option><option value="Commercial Shipment">Commercial Shipment</option></select>
+        <select id="filter-dept" style="max-width:170px;"><option value="">All Departments</option><option value="Yarn MCD">Yarn MCD</option><option value="Yarn Dyeing MCD">Yarn Dyeing MCD</option><option value="Grey Fabric MCD">Grey Fabric MCD</option><option value="Finish Fabric MCD">Finish Fabric MCD</option><option value="Chemical MCD">Chemical MCD</option><option value="Commercial Shipment">Commercial Shipment</option><option value="Left Over &amp; Wastage MCD">Left Over &amp; Wastage MCD</option></select>
         <select id="filter-worktype" style="max-width:150px;"><option value="">All Types</option><option value="Loading">Loading</option><option value="Unloading">Unloading</option></select>
         <select id="filter-company" style="max-width:180px;"><option value="">All Companies</option><option value="GMS COMPOSITE KNITTING IND LTD">GMS Composite</option><option value="GMS TEXTILES LTD">GMS Textiles</option></select>
         <input type="date" id="filter-date" style="max-width:170px;">
@@ -554,6 +555,7 @@
           <option value="Finish Fabric MCD">Finish Fabric MCD</option>
           <option value="Chemical MCD">Chemical MCD</option>
           <option value="Commercial Shipment">Commercial Shipment</option>
+          <option value="Left Over &amp; Wastage MCD">Left Over &amp; Wastage MCD</option>
          </select>
         </div>
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Company</label>
@@ -607,7 +609,7 @@
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">From Date</label><input type="date" id="report-from"></div>
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">To Date</label><input type="date" id="report-to"></div>
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Department</label>
-         <select id="report-dept"><option value="">All Departments</option><option value="Yarn MCD">Yarn MCD</option><option value="Yarn Dyeing MCD">Yarn Dyeing MCD</option><option value="Grey Fabric MCD">Grey Fabric MCD</option><option value="Finish Fabric MCD">Finish Fabric MCD</option><option value="Chemical MCD">Chemical MCD</option><option value="Commercial Shipment">Commercial Shipment</option></select>
+         <select id="report-dept"><option value="">All Departments</option><option value="Yarn MCD">Yarn MCD</option><option value="Yarn Dyeing MCD">Yarn Dyeing MCD</option><option value="Grey Fabric MCD">Grey Fabric MCD</option><option value="Finish Fabric MCD">Finish Fabric MCD</option><option value="Chemical MCD">Chemical MCD</option><option value="Commercial Shipment">Commercial Shipment</option><option value="Left Over &amp; Wastage MCD">Left Over &amp; Wastage MCD</option></select>
         </div>
         <div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Company</label>
          <select id="report-company"><option value="">All Companies</option><option value="GMS COMPOSITE KNITTING IND LTD">GMS Composite</option><option value="GMS TEXTILES LTD">GMS Textiles</option></select>
@@ -2078,7 +2080,7 @@ function editRecord(id) {
   html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Challan No</label><input type="text" id="edit-challan" value="' + esc(rec.challan_number) + '"></div>';
   html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">From</label><input type="text" id="edit-from" value="' + esc(rec.vehicle_from) + '" oninput="updateEditToOptionsForFrom()"></div>';
   html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">To</label><input type="text" id="edit-to" value="' + esc(rec.vehicle_to) + '" list="dl-edit-to"></div>';
-  html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Department</label><select id="edit-loader" onchange="autoSetEditRate()"><option value="Yarn MCD"' + (rec.loader_name==='Yarn MCD'?' selected':'') + '>Yarn MCD</option><option value="Yarn Dyeing MCD"' + (rec.loader_name==='Yarn Dyeing MCD'?' selected':'') + '>Yarn Dyeing MCD</option><option value="Grey Fabric MCD"' + (rec.loader_name==='Grey Fabric MCD'?' selected':'') + '>Grey Fabric MCD</option><option value="Finish Fabric MCD"' + (rec.loader_name==='Finish Fabric MCD'?' selected':'') + '>Finish Fabric MCD</option><option value="Chemical MCD"' + (rec.loader_name==='Chemical MCD'?' selected':'') + '>Chemical MCD</option><option value="Commercial Shipment"' + (rec.loader_name==='Commercial Shipment'?' selected':'') + '>Commercial Shipment</option></select></div>';
+  html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Department</label><select id="edit-loader" onchange="autoSetEditRate()"><option value="Yarn MCD"' + (rec.loader_name==='Yarn MCD'?' selected':'') + '>Yarn MCD</option><option value="Yarn Dyeing MCD"' + (rec.loader_name==='Yarn Dyeing MCD'?' selected':'') + '>Yarn Dyeing MCD</option><option value="Grey Fabric MCD"' + (rec.loader_name==='Grey Fabric MCD'?' selected':'') + '>Grey Fabric MCD</option><option value="Finish Fabric MCD"' + (rec.loader_name==='Finish Fabric MCD'?' selected':'') + '>Finish Fabric MCD</option><option value="Chemical MCD"' + (rec.loader_name==='Chemical MCD'?' selected':'') + '>Chemical MCD</option><option value="Commercial Shipment"' + (rec.loader_name==='Commercial Shipment'?' selected':'') + '>Commercial Shipment</option><option value="Left Over &amp; Wastage MCD"' + (rec.loader_name==='Left Over & Wastage MCD'?' selected':'') + '>Left Over &amp; Wastage MCD</option></select></div>';
   html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Work Type</label><select id="edit-worktype" onchange="updateEditFields()"><option value="Loading"' + (rec.work_type==='Loading'?' selected':'') + '>Loading</option><option value="Unloading"' + (rec.work_type==='Unloading'?' selected':'') + '>Unloading</option></select></div>';
   html += '<div><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Net Weight (KG)</label><input type="number" step="0.01" id="edit-netweight" value="' + rec.net_weight_kg + '"></div>';
   html += '<div id="edit-receive-field"><label class="text-xs font-semibold block mb-1" style="color:#94a3b8;">Receive Qty (KG - Scale Weight)</label><input type="number" step="0.01" id="edit-receiveqty" value="' + (rec.receive_qty_kg||0) + '" oninput="calcEditTotal()"></div>';
@@ -2456,7 +2458,7 @@ function generateDeptSummary() {
 
   // Build per-department breakdown for the summary table
   var deptBreakdown = [];
-  var allDepts = ['Yarn MCD', 'Yarn Dyeing MCD', 'Grey Fabric MCD', 'Finish Fabric MCD', 'Chemical MCD', 'Commercial Shipment'];
+  var allDepts = ['Yarn MCD', 'Yarn Dyeing MCD', 'Grey Fabric MCD', 'Finish Fabric MCD', 'Chemical MCD', 'Commercial Shipment', 'Left Over & Wastage MCD'];
   // Use 'filtered' data (respects ALL filters including department) for grand total
   var grandScaleWeight = filtered.reduce(function(s, r) {
     if (r.work_type === 'Loading') return s + (r.delivery_qty_kg || 0);
@@ -2558,7 +2560,7 @@ function renderDeptSummaryUI(data) {
     // For All Department: chart shows each department's scale weight
     chartLabels = data.deptBreakdown.map(function(d) { return d.name; });
     chartValues = data.deptBreakdown.map(function(d) { return d.scaleWeight; });
-    chartColors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4'];
+    chartColors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4', '#ec4899'];
   } else if (combine) {
     chartLabels = ['Loading Weight', 'Unloading Weight', 'Total Movement'];
     chartValues = [data.totalLoadingWeight, data.totalUnloadingWeight, data.totalReceiveQty + data.totalDeliveryQty];
